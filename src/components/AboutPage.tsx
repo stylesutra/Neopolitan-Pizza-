@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Flame, Leaf, Sparkles, Utensils } from 'lucide-react';
 import { motion } from 'motion/react';
 import type { PageRoute } from '../types';
@@ -59,6 +59,13 @@ const CRAFT_PILLARS = [
 
 export function AboutPage({ onNavigate }: AboutPageProps) {
   const [activeSlice, setActiveSlice] = useState(0);
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setActiveSlice((prev) => (prev + 1) % STORY_CHAPTERS.length);
+    }, 2600);
+    return () => window.clearInterval(interval);
+  }, []);
 
   return (
     <div className="bg-[#FAF6EE] text-[#1C1B19] overflow-x-clip">
@@ -123,10 +130,10 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-[#120E0C]/70 via-transparent to-transparent pointer-events-none"
               />
-              {/* Floating Spinning Pizza Seal */}
+              {/* Floating Self-Spinning Pizza Seal */}
               <motion.div
-                animate={{ rotate: activeSlice * 90 }}
-                transition={{ duration: 0.88, ease: [0.16, 1, 0.3, 1] }}
+                animate={{ rotate: 360 }}
+                transition={{ repeat: Infinity, duration: 16, ease: 'linear' }}
                 className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#120E0C]/90 border border-[#E0B45C]/70 p-2 shadow-xl"
                 aria-hidden="true"
               >
@@ -165,21 +172,21 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             transition={{ duration: 0.88, ease: [0.16, 1, 0.3, 1] }}
             className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center bg-white rounded-3xl border border-[#1C1B19]/12 shadow-sm p-5 sm:p-8 lg:p-10"
           >
-            {/* Interactive 4-Slice Animated Story Pizza */}
+            {/* Self-Spinning Animated Story Pizza */}
             <div className="lg:col-span-5 flex flex-col items-center">
               <div className="relative w-56 h-56 sm:w-68 sm:h-68 flex items-center justify-center">
                 <motion.svg
                   viewBox="0 0 220 220"
                   fill="none"
                   className="w-full h-full drop-shadow-xl"
-                  animate={{ rotate: activeSlice * -90 }}
-                  transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                  animate={{ rotate: 360 }}
+                  transition={{ repeat: Infinity, duration: 22, ease: 'linear' }}
                   aria-hidden="true"
                 >
                   <circle cx="110" cy="110" r="98" fill="#E0B45C" stroke="#C48131" strokeWidth="8" />
                   <circle cx="110" cy="110" r="82" fill="#B82925" />
 
-                  {/* Highlight Active Slice Quadrant */}
+                  {/* Warm Golden Slice Glow */}
                   <path
                     d="M110 110 L110 28 A82 82 0 0 1 192 110 Z"
                     fill="#E0B45C"
@@ -204,7 +211,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 </motion.svg>
               </div>
               <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-[#B82925] text-center">
-                Tap a chapter slice to spin our story
+                Four Chapters · Always Fresh
               </p>
             </div>
 

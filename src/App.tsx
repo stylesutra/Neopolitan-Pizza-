@@ -68,7 +68,7 @@ function readStorage<T>(key: string, fallback: T): T {
 }
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<PageRoute>(getInitialPageFromHash);
+  const [currentPage, setCurrentPage] = useState<PageRoute>('home');
   const [showIntro, setShowIntro] = useState(true);
   const [products, setProducts] = useState<Product[]>(() => {
     const stored = readStorage<Product[] | null>(STORAGE_KEYS.products, null);
@@ -107,8 +107,11 @@ export default function App() {
     setShowIntro(false);
   }, []);
 
-  // Hash navigation sync for static deployment compatibility
+  // Always land on Home on initial load, then sync browser Back/Forward hash navigation
   useEffect(() => {
+    if (window.location.hash && window.location.hash !== '#home') {
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#home`);
+    }
     const onHashChange = () => setCurrentPage(getInitialPageFromHash());
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
