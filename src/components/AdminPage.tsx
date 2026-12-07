@@ -97,17 +97,17 @@ export function AdminPage({
   };
 
   return (
-    <div className="bg-[#F7F1E7] py-10 sm:py-14 min-h-screen">
+    <div className="bg-[#FAF6EE] text-[#1C1B19] py-10 sm:py-14 min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         {/* Header */}
-        <div className="bg-white rounded-2xl border border-[#20201E]/10 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="bg-[#120E0C] text-[#FAF6EE] rounded-2xl border border-[#E0B45C]/25 shadow-lg p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <Store className="w-5 h-5 text-[#B83A2D] shrink-0 mt-1" aria-hidden="true" />
+            <Store className="w-6 h-6 text-[#E0B45C] shrink-0 mt-1" aria-hidden="true" />
             <div>
-              <h1 className="font-serif text-2xl font-bold text-[#20201E]">
-                Central Menu, Orders & Reservations Manager
+              <h1 className="font-serif text-2xl sm:text-3xl font-bold text-white leading-tight">
+                Central Menu, Orders &amp; Reservations Manager
               </h1>
-              <p className="text-xs text-[#20201E]/75 mt-1 max-w-3xl">
+              <p className="text-xs sm:text-sm text-[#FAF6EE]/75 mt-1.5 max-w-3xl">
                 Edit dish names, prices, descriptions, images, Veg/Non-Veg classifications,
                 categories, availability, bestseller flags, and combo contents with instant updates.
               </p>
@@ -117,7 +117,7 @@ export function AdminPage({
           <button
             type="button"
             onClick={onResetDefaults}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#20201E]/15 text-xs font-semibold text-[#20201E] hover:bg-[#F7F1E7] shrink-0"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#E0B45C] text-[#120E0C] text-xs font-semibold hover:bg-white transition-colors shrink-0 cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Reset Menu Defaults</span>
@@ -125,7 +125,7 @@ export function AdminPage({
         </div>
 
         {/* Tabs */}
-        <div className="flex flex-nowrap sm:flex-wrap gap-2 p-1 bg-white rounded-xl border border-[#20201E]/10 w-full sm:w-fit overflow-x-auto no-scrollbar">
+        <div className="flex flex-nowrap sm:flex-wrap gap-2 p-1.5 bg-white rounded-full border border-[#1C1B19]/12 w-full sm:w-fit overflow-x-auto no-scrollbar">
           {(
             [
               ['products', 'Menu Catalog'],
@@ -138,8 +138,10 @@ export function AdminPage({
               key={id}
               type="button"
               onClick={() => setTab(id)}
-              className={`px-4 py-2 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
-                tab === id ? 'bg-[#20201E] text-white' : 'text-[#20201E]/70 hover:text-[#20201E]'
+              className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                tab === id
+                  ? 'bg-[#B82925] text-white'
+                  : 'text-[#1C1B19]/75 hover:text-[#1C1B19]'
               }`}
             >
               {label}

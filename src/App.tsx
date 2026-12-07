@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AboutPage } from './components/AboutPage';
 import { AdminPage } from './components/AdminPage';
+import { CartAddCelebration, type CartAddEvent } from './components/CartAddCelebration';
 import { CartDrawer } from './components/CartDrawer';
 import { CheckoutModal } from './components/CheckoutModal';
 import { ContactPage } from './components/ContactPage';
@@ -11,6 +12,7 @@ import { InvoiceModal } from './components/InvoiceModal';
 import { MenuPage } from './components/MenuPage';
 import { Navbar } from './components/Navbar';
 import { OffersPage } from './components/OffersPage';
+import { PizzaIntroOverlay } from './components/PizzaIntroOverlay';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { INITIAL_MENU_PRODUCTS } from './data/menuData';
 import { DEFAULT_SITE_CONFIG } from './data/restaurantData';
@@ -67,6 +69,7 @@ function readStorage<T>(key: string, fallback: T): T {
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<PageRoute>(getInitialPageFromHash);
+  const [showIntro, setShowIntro] = useState(true);
   const [products, setProducts] = useState<Product[]>(() => {
     const stored = readStorage<Product[] | null>(STORAGE_KEYS.products, null);
     if (
@@ -98,8 +101,13 @@ export default function App() {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [activeInvoice, setActiveInvoice] = useState<OrderRecord | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [cartAddEvent, setCartAddEvent] = useState<CartAddEvent | null>(null);
 
-  // Hash navigation sync for GitHub Pages compatibility
+  const handleFinishIntro = useCallback(() => {
+    setShowIntro(false);
+  }, []);
+
+  // Hash navigation sync for static deployment compatibility
   useEffect(() => {
     const onHashChange = () => setCurrentPage(getInitialPageFromHash());
     window.addEventListener('hashchange', onHashChange);
@@ -128,12 +136,18 @@ export default function App() {
     }
   }, [cart, products, orders, reservations, config, orderType, studentDiscountApplied]);
 
-  // Auto-hide toast
+  // Auto-hide toast & cart celebration
   useEffect(() => {
     if (!toastMessage) return;
     const timer = window.setTimeout(() => setToastMessage(null), 3200);
     return () => window.clearTimeout(timer);
   }, [toastMessage]);
+
+  useEffect(() => {
+    if (!cartAddEvent) return;
+    const timer = window.setTimeout(() => setCartAddEvent(null), 3400);
+    return () => window.clearTimeout(timer);
+  }, [cartAddEvent]);
 
   const navigate = (page: PageRoute) => {
     setCurrentPage(page);
@@ -195,7 +209,12 @@ export default function App() {
       ];
     });
 
-    setToastMessage(`Added ${product.name}${variantLabel ? ` (${variantLabel})` : ''} to bag`);
+    setCartAddEvent({
+      id: Date.now() + Math.random(),
+      name: product.name,
+      category: product.category,
+      variantLabel,
+    });
   };
 
   const handleUpdateCartQty = (cartKey: string, delta: number) => {
@@ -292,6 +311,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF6EE] text-[#1C1B19]">
+      <PizzaIntroOverlay visible={showIntro} onFinish={handleFinishIntro} />
+
       <Navbar
         currentPage={currentPage}
         onNavigate={navigate}
@@ -307,6 +328,7 @@ export default function App() {
             onNavigate={navigate}
             onQuickAdd={(p) => handleAddToCart(p, p.variants?.[0], 1, false)}
             onSelectProduct={setSelectedProduct}
+            onReplayIntro={() => setShowIntro(true)}
           />
         )}
         {currentPage === 'about' && <AboutPage onNavigate={navigate} />}
@@ -402,20 +424,20 @@ export default function App() {
         onClose={() => setActiveInvoice(null)}
       />
 
-      {/* Subtle Add-to-Bag Toast */}
+      {/* Category-Aware Flying Dish & Celebration Toast */}
+      <CartAddCelebration
+        event={cartAddEvent}
+        totalBagCount={totalBagCount}
+        onOpenCart={() => setCartOpen(true)}
+      />
+
+      {/* General Toast for Reservations & Settings */}
       {toastMessage && (
         <div
           role="status"
-          className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:bottom-5 z-40 bg-[#20201E] text-white px-4 py-3 rounded-xl shadow-xl border border-[#C5A36A]/40 flex items-center justify-between sm:justify-start gap-3 text-xs font-medium no-print"
+          className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:bottom-5 z-40 bg-[#120E0C] text-[#FAF6EE] px-4 py-3 rounded-2xl shadow-2xl border border-[#E0B45C]/45 flex items-center justify-between sm:justify-start gap-3 text-xs font-medium no-print"
         >
           <span className="truncate">{toastMessage}</span>
-          <button
-            type="button"
-            onClick={() => setCartOpen(true)}
-            className="text-[#C5A36A] font-semibold underline shrink-0"
-          >
-            View Bag ({totalBagCount})
-          </button>
         </div>
       )}
     </div>

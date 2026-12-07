@@ -11,12 +11,14 @@ import {
   Users,
   XCircle,
 } from 'lucide-react';
+import { motion } from 'motion/react';
 import type {
   DiningSession,
   ReservationRecord,
   SeatingArea,
   SiteConfig,
 } from '../types';
+import { JellyWave } from './RetroUi';
 
 interface ContactPageProps {
   config: SiteConfig;
@@ -115,40 +117,54 @@ export function ContactPage({
   };
 
   return (
-    <div className="bg-[#FAF6EE] py-12 sm:py-16 min-h-screen">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div className="max-w-2xl pb-6 border-b border-[#1C1B19]/10">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#B83A2D]">
-            Table Reservations & Restaurant Info
+    <div className="bg-[#FAF6EE] text-[#1C1B19] min-h-screen pb-16 overflow-x-clip">
+      {/* Espresso Masthead */}
+      <section className="bg-[#120E0C] text-[#FAF6EE] pt-10 sm:pt-14 pb-8 sm:pb-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-[#E0B45C]">
+            Table Reservations &amp; Info
           </p>
-          <h1 className="mt-2 font-serif text-4xl sm:text-5xl font-bold text-[#1C1B19] leading-tight">
-            Reserve a Table at Neopolitan Pizza
+          <h1 className="mt-2 font-serif italic text-4xl sm:text-5xl font-bold text-white leading-tight">
+            Reserve a Table at Neopolitan
           </h1>
-          <p className="mt-3 text-base text-[#1C1B19]/75 leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-[#FAF6EE]/80 max-w-2xl leading-relaxed">
             Book your booth or group table opposite Sumandeep Vidhyapeeth on Waghodia Road. Walk-in
             diners and group reservations welcome daily from 11:00 AM to 11:00 PM.
           </p>
         </div>
+      </section>
 
+      <JellyWave fill="#120E0C" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Contact Details & Action Buttons */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="bg-white rounded-2xl border border-[#1C1B19]/10 p-6 sm:p-8 space-y-5">
+          {/* Contact Details & Student Card */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 space-y-6"
+          >
+            <div className="bg-white rounded-2xl border border-[#1C1B19]/12 shadow-sm p-6 sm:p-8 space-y-5">
               <div className="flex items-start gap-3.5">
-                <MapPin className="w-5 h-5 text-[#B83A2D] shrink-0 mt-0.5" aria-hidden="true" />
+                <MapPin className="w-5 h-5 text-[#B82925] shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
-                  <h2 className="text-sm font-semibold text-[#1C1B19]">Restaurant Address</h2>
-                  <p className="mt-1 text-sm text-[#1C1B19]/80 leading-relaxed">{config.address}</p>
+                  <h2 className="font-serif text-lg font-bold text-[#1C1B19]">
+                    Restaurant Address
+                  </h2>
+                  <p className="mt-0.5 text-sm text-[#1C1B19]/80 leading-relaxed">{config.address}</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3.5">
-                <Phone className="w-5 h-5 text-[#B83A2D] shrink-0 mt-0.5" aria-hidden="true" />
+                <Phone className="w-5 h-5 text-[#B82925] shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
-                  <h2 className="text-sm font-semibold text-[#1C1B19]">Phone & Reservations Desk</h2>
+                  <h2 className="font-serif text-lg font-bold text-[#1C1B19]">
+                    Phone &amp; Reservations Desk
+                  </h2>
                   <a
                     href={`tel:${config.phone.replace(/\s+/g, '')}`}
-                    className="mt-1 inline-block text-sm font-semibold text-[#1C1B19] hover:text-[#B83A2D] tabular-nums"
+                    className="mt-0.5 inline-block text-sm font-semibold text-[#1C1B19] hover:text-[#B82925] tabular-nums"
                   >
                     {config.phone}
                   </a>
@@ -156,64 +172,81 @@ export function ContactPage({
               </div>
 
               <div className="flex items-start gap-3.5">
-                <Clock className="w-5 h-5 text-[#B83A2D] shrink-0 mt-0.5" aria-hidden="true" />
+                <Clock className="w-5 h-5 text-[#B82925] shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
-                  <h2 className="text-sm font-semibold text-[#1C1B19]">Opening Hours</h2>
-                  <p className="mt-1 text-sm text-[#1C1B19]/80">{config.openingHours}</p>
+                  <h2 className="font-serif text-lg font-bold text-[#1C1B19]">Opening Hours</h2>
+                  <p className="mt-0.5 text-sm text-[#1C1B19]/80">{config.openingHours}</p>
                 </div>
               </div>
 
               <div className="flex items-start gap-3.5">
                 <Mail className="w-5 h-5 text-[#59634A] shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
-                  <h2 className="text-sm font-semibold text-[#1C1B19]">Email</h2>
-                  <p className="mt-1 text-sm text-[#1C1B19]/75">{config.email}</p>
+                  <h2 className="font-serif text-lg font-bold text-[#1C1B19]">Email</h2>
+                  <p className="mt-0.5 text-sm text-[#1C1B19]/75">{config.email}</p>
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-[#1C1B19]/10 flex flex-wrap gap-3">
-                <a
+              <div className="pt-4 border-t border-[#1C1B19]/10 grid grid-cols-1 sm:flex flex-wrap gap-3">
+                <motion.a
+                  whileHover={{ scale: 1.04, y: -2 }}
+                  whileTap={{ scale: 0.96 }}
                   href={config.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 sm:flex-initial justify-center inline-flex items-center gap-2 px-4 py-3 sm:py-2.5 rounded-xl bg-[#1C1B19] text-white text-xs font-semibold hover:bg-[#353532] transition-colors"
+                  className="group justify-center inline-flex items-center gap-2 px-5 py-3 sm:py-2.5 rounded-full bg-[#120E0C] text-[#FAF6EE] text-xs sm:text-sm font-semibold hover:bg-[#2c2521] transition-colors shadow-sm whitespace-nowrap"
                 >
-                  <Navigation className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span className="relative flex items-center justify-center">
+                    <span
+                      aria-hidden="true"
+                      className="absolute w-3.5 h-3.5 rounded-full bg-[#E0B45C]/45 animate-ping"
+                    />
+                    <Navigation
+                      className="relative w-4 h-4 text-[#E0B45C] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                  </span>
                   <span>Get Directions</span>
-                </a>
-                <a
+                </motion.a>
+                <motion.a
+                  whileHover={{ scale: 1.04, y: -2 }}
+                  whileTap={{ scale: 0.96 }}
                   href={`tel:${config.phone.replace(/\s+/g, '')}`}
-                  className="flex-1 sm:flex-initial justify-center inline-flex items-center gap-2 px-4 py-3 sm:py-2.5 rounded-xl bg-[#B83A2D] text-white text-xs font-semibold hover:bg-[#9E2F23] transition-colors"
+                  className="justify-center inline-flex items-center gap-2 px-5 py-3 sm:py-2.5 rounded-full bg-[#B82925] text-white text-xs sm:text-sm font-semibold hover:bg-[#991F1B] transition-colors shadow-sm whitespace-nowrap"
                 >
-                  <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+                  <Phone className="w-4 h-4" aria-hidden="true" />
                   <span>Call {config.phone}</span>
-                </a>
+                </motion.a>
               </div>
             </div>
 
-            {/* Student Special Discount Card */}
             <div className="bg-[#59634A] text-white rounded-2xl p-6 space-y-2.5">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#FAF6EE]/90">
-                <GraduationCap className="w-4 h-4 text-[#C5A36A]" aria-hidden="true" />
-                <span>Campus & Student Offer</span>
+                <GraduationCap className="w-4 h-4" aria-hidden="true" />
+                <span>Campus &amp; Student Offer</span>
               </div>
               <h2 className="font-serif text-2xl font-bold text-white">
                 Extra 5% Off for Students
               </h2>
-              <p className="text-sm text-[#FAF6EE]/85 leading-relaxed">
-                Students dining at our Waghodia Road café or ordering online receive an extra 5%
-                off with code <span className="font-bold text-white">STUDENT5</span> — simply
-                present your student ID at the counter or enable it in your bag.
+              <p className="text-sm text-[#FAF6EE]/90 leading-relaxed">
+                Students dining at our Waghodia Road café or ordering online receive an extra 5% off
+                with code <strong className="text-white">STUDENT5</strong> — present your student
+                ID at the counter or enable it in your bag.
               </p>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Full Table Reservation Form */}
-          <div className="lg:col-span-7">
-            <div className="bg-white rounded-2xl border border-[#1C1B19]/10 p-6 sm:p-8">
+          {/* Reservation Form */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.88, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7"
+          >
+            <div className="bg-white rounded-2xl border border-[#1C1B19]/12 shadow-sm p-6 sm:p-8">
               <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-[#1C1B19]/10">
                 <div>
-                  <h2 className="font-serif text-2xl font-bold text-[#1C1B19]">
+                  <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C1B19]">
                     Book Your Dining Table
                   </h2>
                   <p className="mt-1 text-xs text-[#1C1B19]/65">
@@ -221,12 +254,12 @@ export function ContactPage({
                   </p>
                 </div>
                 <span className="text-xs font-semibold text-[#59634A]">
-                  Veg, Non-Veg & Jain Friendly
+                  Veg, Non-Veg &amp; Jain Friendly
                 </span>
               </div>
 
               {latestPass ? (
-                <div className="mt-6 p-6 rounded-2xl bg-[#FAF6EE] border border-[#59634A]/30 space-y-4">
+                <div className="mt-6 p-6 rounded-2xl bg-[#FAF6EE] border border-[#1C1B19]/12 space-y-4">
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <div className="flex items-center gap-2 text-[#59634A] font-semibold text-sm">
@@ -238,10 +271,10 @@ export function ContactPage({
                       </p>
                     </div>
                     <div className="text-right">
-                      <span className="text-[11px] uppercase tracking-wider text-[#1C1B19]/60 block">
+                      <span className="text-[11px] uppercase tracking-wider text-[#1C1B19]/55 block">
                         Booking ID
                       </span>
-                      <span className="font-mono text-sm font-bold text-[#B83A2D]">
+                      <span className="font-mono text-sm font-bold text-[#B82925]">
                         {latestPass.reservationId}
                       </span>
                     </div>
@@ -249,7 +282,7 @@ export function ContactPage({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-white p-4 rounded-xl border border-[#1C1B19]/10">
                     <p>
-                      <span className="text-[#1C1B19]/60">Date & Slot:</span>{' '}
+                      <span className="text-[#1C1B19]/60">Date &amp; Slot:</span>{' '}
                       <span className="font-semibold text-[#1C1B19]">
                         {latestPass.date} at {latestPass.timeSlot}
                       </span>
@@ -270,31 +303,29 @@ export function ContactPage({
                     </p>
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-[#1C1B19] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-                    <div>
-                      <p className="font-semibold text-[#C5A36A]">Table Held at Waghodia Road Desk</p>
-                      <p className="text-[#FAF6EE]/80">
-                        Please arrive 10 minutes before your slot. Students enjoy Extra 5% Off with
-                        valid Student ID (STUDENT5).
-                      </p>
-                    </div>
+                  <div className="p-4 rounded-xl bg-[#120E0C] text-white text-xs">
+                    <p className="font-semibold text-sm text-[#E0B45C]">
+                      Table Held at Waghodia Road Desk
+                    </p>
+                    <p className="text-[#FAF6EE]/80 mt-1">
+                      Please arrive 10 minutes before your slot. Students enjoy Extra 5% Off with
+                      valid Student ID (STUDENT5).
+                    </p>
                   </div>
 
-                  <div className="flex flex-wrap gap-3 pt-1">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setLatestPass(null);
-                        setGuestName('');
-                        setGuestPhone('');
-                        setGuestEmail('');
-                        setNotes('');
-                      }}
-                      className="px-4 py-2 rounded-lg bg-[#1C1B19] text-white text-xs font-semibold hover:bg-[#353532]"
-                    >
-                      Book Another Table
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLatestPass(null);
+                      setGuestName('');
+                      setGuestPhone('');
+                      setGuestEmail('');
+                      setNotes('');
+                    }}
+                    className="px-5 py-2.5 rounded-full bg-[#120E0C] text-[#FAF6EE] text-xs sm:text-sm font-semibold hover:bg-[#B82925] transition-colors cursor-pointer"
+                  >
+                    Book Another Table
+                  </button>
                 </div>
               ) : (
                 <form onSubmit={handleReserve} className="mt-6 space-y-4">
@@ -309,7 +340,7 @@ export function ContactPage({
                         value={guestName}
                         onChange={(e) => setGuestName(e.target.value)}
                         placeholder="Full name"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6EE] border border-[#1C1B19]/15 text-sm focus:outline-none focus:border-[#B83A2D]"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6EE] border border-[#1C1B19]/15 text-sm focus:outline-none focus:border-[#B82925]"
                       />
                     </div>
                     <div>
@@ -322,7 +353,7 @@ export function ContactPage({
                         value={guestPhone}
                         onChange={(e) => setGuestPhone(e.target.value)}
                         placeholder="10-digit phone"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6EE] border border-[#1C1B19]/15 text-sm tabular-nums focus:outline-none focus:border-[#B83A2D]"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6EE] border border-[#1C1B19]/15 text-sm tabular-nums focus:outline-none focus:border-[#B82925]"
                       />
                     </div>
                     <div>
@@ -334,7 +365,7 @@ export function ContactPage({
                         value={guestEmail}
                         onChange={(e) => setGuestEmail(e.target.value)}
                         placeholder="you@example.com"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6EE] border border-[#1C1B19]/15 text-sm focus:outline-none focus:border-[#B83A2D]"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6EE] border border-[#1C1B19]/15 text-sm focus:outline-none focus:border-[#B82925]"
                       />
                     </div>
                   </div>
@@ -350,7 +381,7 @@ export function ContactPage({
                         min={getTodayDateString()}
                         value={date}
                         onChange={(e) => setDate(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6EE] border border-[#1C1B19]/15 text-sm focus:outline-none focus:border-[#B83A2D]"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6EE] border border-[#1C1B19]/15 text-sm focus:outline-none focus:border-[#B82925]"
                       />
                     </div>
                     <div>
@@ -360,7 +391,7 @@ export function ContactPage({
                       <select
                         value={timeSlot}
                         onChange={(e) => setTimeSlot(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6EE] border border-[#1C1B19]/15 text-sm focus:outline-none focus:border-[#B83A2D]"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6EE] border border-[#1C1B19]/15 text-sm focus:outline-none focus:border-[#B82925]"
                       >
                         {TIME_SLOTS.map((slot) => (
                           <option key={slot} value={slot}>
@@ -376,7 +407,7 @@ export function ContactPage({
                       <select
                         value={partySize}
                         onChange={(e) => setPartySize(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6EE] border border-[#1C1B19]/15 text-sm focus:outline-none focus:border-[#B83A2D]"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6EE] border border-[#1C1B19]/15 text-sm focus:outline-none focus:border-[#B82925]"
                       >
                         {['2', '3', '4', '6', '8', '10', '12+'].map((n) => (
                           <option key={n} value={n}>
@@ -395,7 +426,7 @@ export function ContactPage({
                       <select
                         value={seatingArea}
                         onChange={(e) => setSeatingArea(e.target.value as SeatingArea)}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6EE] border border-[#1C1B19]/15 text-sm focus:outline-none focus:border-[#B83A2D]"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6EE] border border-[#1C1B19]/15 text-sm focus:outline-none focus:border-[#B82925]"
                       >
                         {SEATING_AREAS.map((area) => (
                           <option key={area} value={area}>
@@ -411,7 +442,7 @@ export function ContactPage({
                       <select
                         value={diningSession}
                         onChange={(e) => setDiningSession(e.target.value as DiningSession)}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6EE] border border-[#1C1B19]/15 text-sm focus:outline-none focus:border-[#B83A2D]"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6EE] border border-[#1C1B19]/15 text-sm focus:outline-none focus:border-[#B82925]"
                       >
                         {DINING_SESSIONS.map((session) => (
                           <option key={session} value={session}>
@@ -431,31 +462,31 @@ export function ContactPage({
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="Jain pizzas required, birthday table request, student group table..."
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6EE] border border-[#1C1B19]/15 text-sm focus:outline-none focus:border-[#B83A2D]"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6EE] border border-[#1C1B19]/15 text-sm focus:outline-none focus:border-[#B82925]"
                     />
                   </div>
 
                   {formError && (
-                    <p className="text-xs font-medium text-[#B83A2D] bg-[#B83A2D]/10 px-3 py-2 rounded-lg">
+                    <p className="text-xs font-semibold text-[#B82925] bg-[#B82925]/10 border border-[#B82925]/25 px-3 py-2 rounded-xl">
                       {formError}
                     </p>
                   )}
 
                   <button
                     type="submit"
-                    className="w-full py-3.5 px-4 rounded-xl bg-[#B83A2D] text-white text-sm font-semibold hover:bg-[#9E2F23] transition-colors"
+                    className="w-full py-3.5 px-6 rounded-full bg-[#B82925] text-white text-sm font-semibold hover:bg-[#991F1B] transition-colors shadow-md cursor-pointer"
                   >
                     Confirm Table Reservation
                   </button>
                 </form>
               )}
             </div>
-          </div>
+          </motion.div>
         </div>
 
-        {/* Active & Recent Table Bookings List */}
+        {/* Active Bookings */}
         {reservations.length > 0 && (
-          <section className="bg-white rounded-2xl border border-[#1C1B19]/10 p-6 sm:p-8 space-y-5">
+          <section className="bg-white rounded-2xl border border-[#1C1B19]/12 shadow-sm p-6 sm:p-8 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="font-serif text-2xl font-bold text-[#1C1B19]">
@@ -479,31 +510,31 @@ export function ContactPage({
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <div className="flex items-center gap-2 text-xs">
-                        <span className="font-mono font-bold text-[#B83A2D]">
+                        <span className="font-mono font-bold text-[#B82925]">
                           {res.reservationId}
                         </span>
-                        <span aria-hidden="true" className="text-[#1C1B19]/30">·</span>
+                        <span aria-hidden="true">·</span>
                         <span
                           className={`font-semibold ${
                             res.status === 'Confirmed'
                               ? 'text-[#59634A]'
                               : res.status === 'Cancelled'
-                              ? 'text-[#B83A2D]'
-                              : 'text-[#8F6E35]'
+                              ? 'text-[#B82925]'
+                              : 'text-[#1C1B19]'
                           }`}
                         >
                           {res.status}
                         </span>
                       </div>
-                      <h3 className="mt-1 font-serif text-lg font-bold text-[#1C1B19]">
+                      <h3 className="mt-1 font-serif text-xl font-bold text-[#1C1B19]">
                         {res.guestName}
                       </h3>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 text-xs text-[#1C1B19]/80">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#1C1B19]/80">
                     <p className="flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5 text-[#B83A2D]" aria-hidden="true" />
+                      <Calendar className="w-3.5 h-3.5 text-[#B82925]" aria-hidden="true" />
                       <span>
                         {res.date} · {res.timeSlot}
                       </span>
@@ -512,7 +543,7 @@ export function ContactPage({
                       <Users className="w-3.5 h-3.5 text-[#59634A]" aria-hidden="true" />
                       <span>{res.partySize} Guests</span>
                     </p>
-                    <p className="col-span-2 text-[#1C1B19]/70">
+                    <p className="sm:col-span-2 text-[#1C1B19]/70">
                       {res.diningSession} · {res.seatingArea}
                     </p>
                   </div>
@@ -522,7 +553,7 @@ export function ContactPage({
                       <button
                         type="button"
                         onClick={() => onCancelReservation(res.reservationId)}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#B83A2D] hover:underline"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#B82925] hover:underline cursor-pointer"
                       >
                         <XCircle className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>Cancel Reservation</span>

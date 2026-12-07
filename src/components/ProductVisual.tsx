@@ -23,12 +23,12 @@ export function ProductVisual({
   if (failed || !src) {
     return (
       <div
-        className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#EAE1D2] to-[#DDD1BD] text-[#20201E]/70 p-4 text-center"
+        className="w-full h-full flex flex-col items-center justify-center bg-[#FAF6EE] text-[#1C1B19]/75 p-4 text-center"
         role="img"
         aria-label={alt}
       >
-        <Utensils className="w-7 h-7 mb-2 text-[#B83A2D]" aria-hidden="true" />
-        <span className="font-serif text-sm font-semibold text-[#20201E] line-clamp-2">{title}</span>
+        <Utensils className="w-7 h-7 mb-2 text-[#B82925]" aria-hidden="true" />
+        <span className="font-serif text-base font-bold text-[#1C1B19] line-clamp-2">{title}</span>
       </div>
     );
   }

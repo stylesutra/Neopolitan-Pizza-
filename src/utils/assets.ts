@@ -6,8 +6,8 @@ export function publicAsset(relativePath: string): string {
 }
 
 export const BRAND_ASSETS = {
-  logoFull: publicAsset('images/neopolitan-logo.png'),
-  logoCrest: publicAsset('images/neopolitan-crest.png'),
+  logoFull: publicAsset('images/neopolitan-oven-logo.png'),
+  logoCrest: publicAsset('images/neopolitan-oven-logo.png'),
   favicon: publicAsset('images/favicon.png'),
   heroWoodfired: publicAsset('images/home-hero-woodfired.jpg'),
 };
