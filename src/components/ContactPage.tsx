@@ -328,15 +328,19 @@ export function ContactPage({
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleReserve} className="mt-6 space-y-4">
+                <form onSubmit={handleReserve} name="tableReservationForm" className="mt-6 space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-[#1C1B19] mb-1">
+                      <label htmlFor="res-guest-name" className="block text-xs font-semibold text-[#1C1B19] mb-1">
                         Guest Name *
                       </label>
                       <input
+                        id="res-guest-name"
+                        name="guestName"
                         type="text"
                         required
+                        minLength={2}
+                        maxLength={60}
                         value={guestName}
                         onChange={(e) => setGuestName(e.target.value)}
                         placeholder="Full name"
@@ -344,12 +348,16 @@ export function ContactPage({
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#1C1B19] mb-1">
+                      <label htmlFor="res-guest-phone" className="block text-xs font-semibold text-[#1C1B19] mb-1">
                         Mobile Number *
                       </label>
                       <input
+                        id="res-guest-phone"
+                        name="guestPhone"
                         type="tel"
                         required
+                        minLength={10}
+                        maxLength={15}
                         value={guestPhone}
                         onChange={(e) => setGuestPhone(e.target.value)}
                         placeholder="10-digit phone"
@@ -357,10 +365,12 @@ export function ContactPage({
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#1C1B19] mb-1">
+                      <label htmlFor="res-guest-email" className="block text-xs font-semibold text-[#1C1B19] mb-1">
                         Email (Optional)
                       </label>
                       <input
+                        id="res-guest-email"
+                        name="guestEmail"
                         type="email"
                         value={guestEmail}
                         onChange={(e) => setGuestEmail(e.target.value)}
@@ -372,10 +382,12 @@ export function ContactPage({
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-[#1C1B19] mb-1">
+                      <label htmlFor="res-date" className="block text-xs font-semibold text-[#1C1B19] mb-1">
                         Reservation Date *
                       </label>
                       <input
+                        id="res-date"
+                        name="reservationDate"
                         type="date"
                         required
                         min={getTodayDateString()}
@@ -385,10 +397,12 @@ export function ContactPage({
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#1C1B19] mb-1">
+                      <label htmlFor="res-time-slot" className="block text-xs font-semibold text-[#1C1B19] mb-1">
                         Time Slot *
                       </label>
                       <select
+                        id="res-time-slot"
+                        name="timeSlot"
                         value={timeSlot}
                         onChange={(e) => setTimeSlot(e.target.value)}
                         className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6EE] border border-[#1C1B19]/15 text-sm focus:outline-none focus:border-[#B82925]"
@@ -401,10 +415,12 @@ export function ContactPage({
                       </select>
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#1C1B19] mb-1">
+                      <label htmlFor="res-party-size" className="block text-xs font-semibold text-[#1C1B19] mb-1">
                         Party Size *
                       </label>
                       <select
+                        id="res-party-size"
+                        name="partySize"
                         value={partySize}
                         onChange={(e) => setPartySize(e.target.value)}
                         className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6EE] border border-[#1C1B19]/15 text-sm focus:outline-none focus:border-[#B82925]"
@@ -420,10 +436,12 @@ export function ContactPage({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-[#1C1B19] mb-1">
+                      <label htmlFor="res-seating-area" className="block text-xs font-semibold text-[#1C1B19] mb-1">
                         Preferred Seating Area
                       </label>
                       <select
+                        id="res-seating-area"
+                        name="seatingArea"
                         value={seatingArea}
                         onChange={(e) => setSeatingArea(e.target.value as SeatingArea)}
                         className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6EE] border border-[#1C1B19]/15 text-sm focus:outline-none focus:border-[#B82925]"
@@ -436,10 +454,12 @@ export function ContactPage({
                       </select>
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#1C1B19] mb-1">
+                      <label htmlFor="res-dining-session" className="block text-xs font-semibold text-[#1C1B19] mb-1">
                         Dining Session
                       </label>
                       <select
+                        id="res-dining-session"
+                        name="diningSession"
                         value={diningSession}
                         onChange={(e) => setDiningSession(e.target.value as DiningSession)}
                         className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6EE] border border-[#1C1B19]/15 text-sm focus:outline-none focus:border-[#B82925]"
@@ -454,11 +474,14 @@ export function ContactPage({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#1C1B19] mb-1">
+                    <label htmlFor="res-notes" className="block text-xs font-semibold text-[#1C1B19] mb-1">
                       Special Requests / Jain Preparation Note
                     </label>
                     <textarea
+                      id="res-notes"
+                      name="specialNotes"
                       rows={2}
+                      maxLength={280}
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="Jain pizzas required, birthday table request, student group table..."

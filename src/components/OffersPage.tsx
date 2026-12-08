@@ -225,6 +225,11 @@ export function OffersPage({
           <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C1B19]">
             Order Offer Tiers &amp; Student Discount Rules
           </h2>
+          <ol className="mt-3 list-decimal list-inside space-y-1 text-xs sm:text-sm text-[#1C1B19]/75">
+            <li>Add dishes from any of the 11 café categories into your bag.</li>
+            <li>Cross ₹299, ₹499, or ₹999 to unlock one automatic complimentary item (higher tiers replace lower ones).</li>
+            <li>Toggle Student Extra 5% Off (STUDENT5) in your bag or at checkout.</li>
+          </ol>
 
           {/* Mobile Cards */}
           <div className="mt-4 space-y-3 md:hidden tabular-nums">

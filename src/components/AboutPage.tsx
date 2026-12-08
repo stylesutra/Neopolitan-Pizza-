@@ -226,44 +226,45 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 </h2>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <ol className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 list-none p-0 m-0">
                 {STORY_CHAPTERS.map((chapter, idx) => {
                   const isActive = activeSlice === idx;
                   return (
-                    <motion.button
-                      key={chapter.slice}
-                      type="button"
-                      onClick={() => setActiveSlice(idx)}
-                      whileHover={{ y: -2 }}
-                      whileTap={{ scale: 0.98 }}
-                      transition={{ duration: 0.25 }}
-                      className={`text-left p-4 rounded-2xl border transition-all cursor-pointer ${
-                        isActive
-                          ? 'bg-[#120E0C] text-[#FAF6EE] border-[#E0B45C] shadow-lg'
-                          : 'bg-[#FAF6EE] text-[#1C1B19] border-[#1C1B19]/12 hover:border-[#B82925]/45'
-                      }`}
-                    >
-                      <span
-                        className={`text-[11px] font-semibold uppercase tracking-wider block ${
-                          isActive ? 'text-[#E0B45C]' : 'text-[#B82925]'
+                    <li key={chapter.slice}>
+                      <motion.button
+                        type="button"
+                        onClick={() => setActiveSlice(idx)}
+                        whileHover={{ y: -2 }}
+                        whileTap={{ scale: 0.98 }}
+                        transition={{ duration: 0.25 }}
+                        className={`w-full h-full text-left p-4 rounded-2xl border transition-all cursor-pointer ${
+                          isActive
+                            ? 'bg-[#120E0C] text-[#FAF6EE] border-[#E0B45C] shadow-lg'
+                            : 'bg-[#FAF6EE] text-[#1C1B19] border-[#1C1B19]/12 hover:border-[#B82925]/45'
                         }`}
                       >
-                        {chapter.slice}
-                      </span>
-                      <span className="mt-1 block font-serif text-lg font-bold">
-                        {chapter.title}
-                      </span>
-                      <span
-                        className={`mt-1 block text-xs leading-relaxed ${
-                          isActive ? 'text-[#FAF6EE]/80' : 'text-[#1C1B19]/75'
-                        }`}
-                      >
-                        {chapter.detail}
-                      </span>
-                    </motion.button>
+                        <span
+                          className={`text-[11px] font-semibold uppercase tracking-wider block ${
+                            isActive ? 'text-[#E0B45C]' : 'text-[#B82925]'
+                          }`}
+                        >
+                          {chapter.slice}
+                        </span>
+                        <span className="mt-1 block font-serif text-lg font-bold">
+                          {chapter.title}
+                        </span>
+                        <span
+                          className={`mt-1 block text-xs leading-relaxed ${
+                            isActive ? 'text-[#FAF6EE]/80' : 'text-[#1C1B19]/75'
+                          }`}
+                        >
+                          {chapter.detail}
+                        </span>
+                      </motion.button>
+                    </li>
                   );
                 })}
-              </div>
+              </ol>
             </div>
           </motion.div>
         </div>

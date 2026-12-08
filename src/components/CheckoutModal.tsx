@@ -98,7 +98,7 @@ export function CheckoutModal({
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-5 gap-6">
+        <form onSubmit={handleSubmit} name="orderCheckoutForm" className="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-5 gap-6">
           <div className="lg:col-span-3 space-y-4">
             <div className="grid grid-cols-2 gap-2 p-1 bg-white rounded-full border border-[#1C1B19]/12">
               <button
@@ -127,12 +127,16 @@ export function CheckoutModal({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
-                <label className="block text-xs font-semibold text-[#1C1B19] mb-1">
+                <label htmlFor="checkout-name" className="block text-xs font-semibold text-[#1C1B19] mb-1">
                   Customer Name *
                 </label>
                 <input
+                  id="checkout-name"
+                  name="customerName"
                   type="text"
                   required
+                  minLength={2}
+                  maxLength={60}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Full name"
@@ -140,12 +144,16 @@ export function CheckoutModal({
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#1C1B19] mb-1">
+                <label htmlFor="checkout-mobile" className="block text-xs font-semibold text-[#1C1B19] mb-1">
                   Mobile Number *
                 </label>
                 <input
+                  id="checkout-mobile"
+                  name="customerMobile"
                   type="tel"
                   required
+                  minLength={10}
+                  maxLength={15}
                   value={mobile}
                   onChange={(e) => setMobile(e.target.value)}
                   placeholder="10-digit mobile number"
@@ -155,10 +163,12 @@ export function CheckoutModal({
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-[#1C1B19] mb-1">
+              <label htmlFor="checkout-email" className="block text-xs font-semibold text-[#1C1B19] mb-1">
                 Email Address (Optional)
               </label>
               <input
+                id="checkout-email"
+                name="customerEmail"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -170,12 +180,15 @@ export function CheckoutModal({
             {orderType === 'delivery' && (
               <>
                 <div>
-                  <label className="block text-xs font-semibold text-[#1C1B19] mb-1">
+                  <label htmlFor="checkout-address" className="block text-xs font-semibold text-[#1C1B19] mb-1">
                     Delivery Address *
                   </label>
                   <input
+                    id="checkout-address"
+                    name="deliveryAddress"
                     type="text"
                     required
+                    minLength={5}
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
                     placeholder="Hostel / Flat / Street address"
@@ -184,10 +197,12 @@ export function CheckoutModal({
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
-                    <label className="block text-xs font-semibold text-[#1C1B19] mb-1">
+                    <label htmlFor="checkout-landmark" className="block text-xs font-semibold text-[#1C1B19] mb-1">
                       Landmark
                     </label>
                     <input
+                      id="checkout-landmark"
+                      name="landmark"
                       type="text"
                       value={landmark}
                       onChange={(e) => setLandmark(e.target.value)}
@@ -196,8 +211,10 @@ export function CheckoutModal({
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#1C1B19] mb-1">City</label>
+                    <label htmlFor="checkout-city" className="block text-xs font-semibold text-[#1C1B19] mb-1">City</label>
                     <input
+                      id="checkout-city"
+                      name="city"
                       type="text"
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
@@ -205,11 +222,14 @@ export function CheckoutModal({
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#1C1B19] mb-1">
+                    <label htmlFor="checkout-pincode" className="block text-xs font-semibold text-[#1C1B19] mb-1">
                       Pincode
                     </label>
                     <input
+                      id="checkout-pincode"
+                      name="pincode"
                       type="text"
+                      maxLength={6}
                       value={pincode}
                       onChange={(e) => setPincode(e.target.value)}
                       className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#1C1B19]/15 text-sm tabular-nums focus:outline-none focus:border-[#B82925]"
@@ -220,11 +240,14 @@ export function CheckoutModal({
             )}
 
             <div>
-              <label className="block text-xs font-semibold text-[#1C1B19] mb-1">
+              <label htmlFor="checkout-instructions" className="block text-xs font-semibold text-[#1C1B19] mb-1">
                 Special Cooking / Delivery Instructions
               </label>
               <textarea
+                id="checkout-instructions"
+                name="specialInstructions"
                 rows={2}
+                maxLength={280}
                 value={specialInstructions}
                 onChange={(e) => setSpecialInstructions(e.target.value)}
                 placeholder="Jain preparation note, extra oregano, gate instructions..."

@@ -117,9 +117,30 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
+  // Module 7: JavaScript DOM Manipulation & Event Listeners
   useEffect(() => {
     document.title = PAGE_TITLES[currentPage];
+    document.documentElement.setAttribute('data-active-page', currentPage);
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute(
+        'content',
+        `${PAGE_TITLES[currentPage]} — Handcrafted Veg & Non-Veg pizzas, garlic breads, pasta, and casual dining at Waghodia Road, Vadodara.`
+      );
+    }
   }, [currentPage]);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setSelectedProduct(null);
+        setCartOpen(false);
+        setCheckoutOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   // Persist app state locally
   useEffect(() => {

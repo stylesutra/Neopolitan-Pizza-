@@ -40,3 +40,15 @@ npm run build
 ```
 
 Configured with relative `./` Vite asset resolution and a ready-to-run GitHub Pages deployment workflow in `.github/workflows/deploy.yml`.
+
+## Course Syllabus Alignment (Modules 1–8)
+
+| Module | Concepts Covered | Applied In Project |
+| :--- | :--- | :--- |
+| **1 & 2** | Web architecture, color theory, typography, UI & CTAs | `#120E0C` Espresso, `#FAF6EE` Cream, `#B82925` Crimson, `Playfair Display` & `Plus Jakarta Sans`, hero & menu CTAs |
+| **3** | Semantic HTML, `<ol>`/`<ul>`, `<a>`, `<img>`, HTML comments, `<form>` with `name` & validation, `<table>` | `<header>`, `<nav>`, `<main>`, `<section>`, `<ol>`/`<ul>`, `<table>`, named/validated forms in Reservations & Checkout |
+| **4 & 5** | CSS selectors, combinators, pseudo-selectors, box model, `display`, `position`, Flexbox, Grid, `@media`, Tailwind CSS | Tailwind CSS utility system alongside explicit CSS box-model, combinator, pseudo-selector, and media rules |
+| **6** | JavaScript variables, strings, numbers, control flow, arrays, objects, loops, functions | 50-item menu catalog array, tiered billing calculation functions, filter/search loops, state objects |
+| **7** | DOM selection, attribute/content manipulation, event listeners, logic & animation | `document.title` / `meta` attribute updates, `addEventListener`, 3D WebGL pizza-making opening animation, category & cart animations |
+| **8** | AI-assisted web development & final deployment project | Complete responsive production build deployed with academic credit |
+
