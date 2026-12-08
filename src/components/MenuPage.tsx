@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { ArrowUpDown, Flame, Minus, Plus, RotateCcw, Search, Star } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { MENU_CATEGORIES } from '../data/menuData';
@@ -45,8 +45,25 @@ export function MenuPage({
   const [collectionFilter, setCollectionFilter] = useState<CollectionFilter>('all');
   const [sortBy, setSortBy] = useState<SortOption>('featured');
   const [revealCounter, setRevealCounter] = useState(0);
+  const categoryAnchorRef = useRef<HTMLDivElement | null>(null);
+
+  const scrollToMenuGridTop = () => {
+    window.requestAnimationFrame(() => {
+      const anchor = categoryAnchorRef.current;
+      if (!anchor) return;
+      const headerOffset = window.innerWidth >= 768 ? 72 : 64;
+      const targetY = Math.max(
+        0,
+        anchor.getBoundingClientRect().top + window.scrollY - headerOffset
+      );
+      if (window.scrollY > targetY + 8) {
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      }
+    });
+  };
 
   const handleSelectCategory = (cat: 'All' | MenuCategory) => {
+    scrollToMenuGridTop();
     if (cat === selectedCategory) return;
     setSelectedCategory(cat);
     setRevealCounter((prev) => prev + 1);
@@ -93,6 +110,7 @@ export function MenuPage({
     setDietFilter('all');
     setCollectionFilter('all');
     setSortBy('featured');
+    scrollToMenuGridTop();
   };
 
   const getProductCartEntry = (product: Product) => {
@@ -227,7 +245,10 @@ export function MenuPage({
                 <button
                   key={val}
                   type="button"
-                  onClick={() => setDietFilter(val)}
+                  onClick={() => {
+                    setDietFilter(val);
+                    scrollToMenuGridTop();
+                  }}
                   className={`relative px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                     active ? 'text-[#E0B45C]' : 'text-[#1C1B19]/75 hover:text-[#1C1B19]'
                   }`}
@@ -260,7 +281,10 @@ export function MenuPage({
                   <button
                     key={val}
                     type="button"
-                    onClick={() => setCollectionFilter(val)}
+                    onClick={() => {
+                      setCollectionFilter(val);
+                      scrollToMenuGridTop();
+                    }}
                     className={`relative px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                       active ? 'text-white' : 'text-[#1C1B19]/75 hover:text-[#1C1B19]'
                     }`}
@@ -313,8 +337,11 @@ export function MenuPage({
         </div>
       </div>
 
-      {/* Animated Category Ribbon (Sticky on Desktop; Spacious on Mobile) */}
-      <div className="md:sticky md:top-[72px] z-30 bg-[#FAF6EE]/95 backdrop-blur-md border-y border-[#1C1B19]/10">
+      {/* Anchor for Auto-Scrolling Upward When Switching Categories */}
+      <div ref={categoryAnchorRef} aria-hidden="true" className="h-0" />
+
+      {/* Animated Category Ribbon (Sticky Below Navbar on Mobile & Desktop) */}
+      <div className="sticky top-16 md:top-[72px] z-30 bg-[#FAF6EE]/95 backdrop-blur-md border-y border-[#1C1B19]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
           <div className="flex items-center justify-between gap-4">
             <div
@@ -420,14 +447,13 @@ export function MenuPage({
                   <motion.article
                     layout
                     key={product.id}
-                    initial={{ opacity: 0, y: 20, scale: 0.97 }}
-                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                    viewport={{ once: true, amount: 0.1 }}
+                    initial={{ opacity: 0, y: 18, scale: 0.97 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.94 }}
                     whileHover={{ y: -6 }}
                     transition={{
-                      duration: 0.85,
-                      delay: Math.min(idx * 0.04, 0.24),
+                      duration: 0.5,
+                      delay: Math.min(idx * 0.03, 0.18),
                       ease: [0.16, 1, 0.3, 1],
                     }}
                     className={`group bg-white rounded-2xl border border-[#1C1B19]/12 overflow-hidden flex flex-col transition-shadow duration-200 hover:shadow-xl hover:border-[#E0B45C]/65 ${

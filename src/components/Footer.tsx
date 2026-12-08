@@ -53,10 +53,10 @@ export function Footer({ config, onNavigate }: FooterProps) {
               {(
                 [
                   ['home', 'Home'],
-                  ['about', 'Our Story'],
                   ['menu', 'Full Menu'],
                   ['offers', 'Special Offers & Combos'],
                   ['gallery', 'Photo Gallery'],
+                  ['about', 'Our Story'],
                   ['contact', 'Contact & Reservations'],
                 ] as [PageRoute, string][]
               ).map(([route, label]) => (

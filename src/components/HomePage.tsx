@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  Award,
   Check,
   Clock,
   Flame,
@@ -11,6 +12,8 @@ import {
   Play,
   ShoppingCart,
   Sparkles,
+  Star,
+  Store,
   UtensilsCrossed,
 } from 'lucide-react';
 import { motion } from 'motion/react';
@@ -24,6 +27,7 @@ import {
   JellyWave,
   OvenSliceTracker,
 } from './RetroUi';
+import { RollingMeterNumber } from './RollingMeterNumber';
 
 interface HomePageProps {
   products: Product[];
@@ -42,6 +46,29 @@ const HOME_MARQUEE_ITEMS = [
   'FREE GARLIC BREAD & DELIVERY > ₹499',
   'FREE PIZZA > ₹999',
   'STUDENTS EXTRA 5% OFF (STUDENT5)',
+];
+
+const HOME_GALLERY_PREVIEW = [
+  {
+    src: UPLOADED_PHOTOS.interiorDiningRoom,
+    alt: 'Main dining hall with cushioned green booths inside Neopolitan Pizza',
+    title: 'Emerald Booth Dining',
+  },
+  {
+    src: UPLOADED_PHOTOS.interiorNeonBrick,
+    alt: 'Brick wall lighting and booth seating inside Neopolitan Pizza',
+    title: 'Warm Brick Interior',
+  },
+  {
+    src: UPLOADED_PHOTOS.interiorArchedLights,
+    alt: 'Illuminated arched wall lighting inside Neopolitan Pizza Waghodia Road',
+    title: 'Arched Wall Glow',
+  },
+  {
+    src: UPLOADED_PHOTOS.interiorEveningGlass,
+    alt: 'Neopolitan Pizza Waghodia Road evening storefront entrance',
+    title: 'Waghodia Storefront',
+  },
 ];
 
 export function HomePage({
@@ -210,7 +237,7 @@ export function HomePage({
         </div>
       </section>
 
-      {/* Burger Hood-Guided Continuous Marquee Ticker */}
+      {/* Continuous Marquee Ticker */}
       <div className="bg-[#E0B45C] text-[#120E0C] border-y border-[#120E0C]/15 overflow-hidden py-3">
         <div className="animate-marquee flex items-center gap-7 text-xs sm:text-sm font-bold uppercase tracking-[0.18em]">
           {[...HOME_MARQUEE_ITEMS, ...HOME_MARQUEE_ITEMS].map((item, idx) => (
@@ -222,179 +249,143 @@ export function HomePage({
         </div>
       </div>
 
-      {/* 2. OUR STORY — PIZZA-ANIMATED STORYTELLING & 3-CARD FANNED INTERIOR SHOWCASE */}
-      <section className="py-12 sm:py-20 bg-[#FAF6EE] relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      {/* 2. GOOGLE REVIEW & VADODARA MILESTONES — PETROL PUMP ROLLING METER SECTION */}
+      <section className="py-12 sm:py-16 bg-[#FAF6EE] border-b border-[#1C1B19]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, x: -24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.88, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5"
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+            className="text-center max-w-2xl mx-auto mb-10"
           >
-            <div className="inline-flex items-center gap-2.5">
-              <motion.svg
-                viewBox="0 0 40 40"
-                fill="none"
-                aria-hidden="true"
-                className="w-7 h-7 shrink-0"
-                animate={{ rotate: 360 }}
-                transition={{ repeat: Infinity, duration: 18, ease: 'linear' }}
-              >
-                <circle cx="20" cy="20" r="18" fill="#E0B45C" stroke="#C48131" strokeWidth="2.5" />
-                <circle cx="20" cy="20" r="14" fill="#B82925" />
-                <circle cx="15" cy="15" r="2.5" fill="#FFF8E8" />
-                <circle cx="25" cy="16" r="2.3" fill="#FFF8E8" />
-                <circle cx="20" cy="24" r="2.6" fill="#FFF8E8" />
-                <line x1="20" y1="2" x2="20" y2="38" stroke="#120E0C" strokeOpacity="0.35" strokeWidth="1.2" />
-                <line x1="2" y1="20" x2="38" y2="20" stroke="#120E0C" strokeOpacity="0.35" strokeWidth="1.2" />
-              </motion.svg>
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#B82925]">
-                Our Story · Neopolitan Pizza
-              </p>
-            </div>
-            <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-bold text-[#1C1B19] leading-tight">
-              A Warm Casual Dining Café Opposite Sumandeep Vidhyapeeth
-            </h2>
-            <p className="mt-4 text-sm sm:text-base text-[#1C1B19]/75 leading-relaxed">
-              Built for college students, young professionals, couples, and families, our dining
-              room pairs emerald cushioned booths and woven bamboo pendant lights with a kitchen
-              menu spanning artisan pizzas, creamy pastas, crisp salads, loaded fries, Indian
-              starters, and chilled mocktails.
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#B82925]">
+              Trusted Across Vadodara
             </p>
-
-            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-[#1C1B19]/10">
-              {[
-                {
-                  title: 'Veg, Non-Veg & Jain Care',
-                  desc: 'Dedicated preparation choices across vegetarian classics and hearty chicken specials.',
-                },
-                {
-                  title: 'Instant Table Reservations',
-                  desc: 'Book cushioned booths or group tables online with zero waiting time.',
-                },
-              ].map((item) => (
-                <div key={item.title} className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-[#59634A] shrink-0 mt-1" aria-hidden="true" />
-                  <div>
-                    <h3 className="text-sm font-semibold text-[#1C1B19]">{item.title}</h3>
-                    <p className="mt-0.5 text-xs text-[#1C1B19]/70 leading-relaxed">{item.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-7 grid grid-cols-2 sm:flex flex-wrap items-center gap-3">
-              <motion.button
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                type="button"
-                onClick={() => onNavigate('about')}
-                className="px-4 sm:px-5 py-3 sm:py-2.5 rounded-full bg-[#120E0C] text-white text-xs sm:text-sm font-semibold hover:bg-[#2c2521] transition-colors cursor-pointer whitespace-nowrap"
-              >
-                Read Our Story
-              </motion.button>
-              <motion.button
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                type="button"
-                onClick={() => onNavigate('gallery')}
-                className="px-4 sm:px-5 py-3 sm:py-2.5 rounded-full border border-[#1C1B19]/25 bg-white text-[#1C1B19] text-xs sm:text-sm font-semibold hover:border-[#B82925] hover:text-[#B82925] transition-colors cursor-pointer whitespace-nowrap"
-              >
-                View Café Gallery
-              </motion.button>
-            </div>
+            <h2 className="mt-1.5 font-serif text-3xl sm:text-4xl font-bold text-[#1C1B19]">
+              Google Reviews &amp; Café Numbers
+            </h2>
           </motion.div>
 
-          {/* Animated Pizza-Wheel & Fanned 3-Card Story Collage */}
-          <div className="lg:col-span-7 relative pt-6 pb-4 px-1 sm:px-0">
-            {/* Ambient Rotating Wood-Fired Crust Halo behind Story Collage */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 flex items-center justify-center"
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {/* Stat 1: 4.7 Google Review as per 900 Customers */}
+            <motion.article
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              whileHover={{ y: -4 }}
+              transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+              className="rounded-2xl bg-[#120E0C] text-[#FAF6EE] border border-[#E0B45C]/45 p-6 shadow-lg flex flex-col justify-between"
             >
-              <svg
-                viewBox="0 0 320 320"
-                fill="none"
-                className="w-64 h-64 sm:w-96 sm:h-96 animate-spin-slow opacity-20"
-              >
-                <circle
-                  cx="160"
-                  cy="160"
-                  r="142"
-                  stroke="#B82925"
-                  strokeWidth="3"
-                  strokeDasharray="10 8"
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#E0B45C]">
+                  Google Review
+                </span>
+                <Star className="w-5 h-5 text-[#E0B45C] fill-[#E0B45C]" aria-hidden="true" />
+              </div>
+              <div className="my-5 flex items-baseline gap-2">
+                <RollingMeterNumber
+                  value="4.7"
+                  variant="drum"
+                  className="text-3xl sm:text-4xl"
                 />
-                <circle cx="160" cy="160" r="112" stroke="#E0B45C" strokeWidth="2" />
-                <line x1="160" y1="18" x2="160" y2="302" stroke="#E0B45C" strokeWidth="1.5" />
-                <line x1="18" y1="160" x2="302" y2="160" stroke="#E0B45C" strokeWidth="1.5" />
-                <line x1="60" y1="60" x2="260" y2="260" stroke="#E0B45C" strokeWidth="1.5" />
-                <line x1="260" y1="60" x2="60" y2="260" stroke="#E0B45C" strokeWidth="1.5" />
-              </svg>
-            </div>
+                <span className="text-xl text-[#E0B45C]" aria-hidden="true">
+                  ★
+                </span>
+              </div>
+              <p className="text-xs sm:text-sm text-[#FAF6EE]/85 flex flex-wrap items-center gap-1.5">
+                <span>Rated by</span>
+                <RollingMeterNumber value="900" suffix="+" variant="inline" className="text-sm" />
+                <span>Google Customers</span>
+              </p>
+            </motion.article>
 
-            <GentleSticker rotate={-14} className="hidden sm:block absolute -top-4 left-2 w-16 z-30">
-              <BasilAccentSVG />
-            </GentleSticker>
-            <GentleSticker rotate={15} className="hidden sm:block absolute -bottom-3 right-2 w-18 z-30">
-              <ArtisanSliceSVG />
-            </GentleSticker>
-
-            <div className="relative z-10 grid grid-cols-3 gap-2.5 sm:gap-5 items-center">
-              <motion.div
-                initial={{ opacity: 0, y: 28, rotate: -14, scale: 0.85 }}
-                whileInView={{ opacity: 1, y: 0, rotate: -4, scale: 1 }}
-                viewport={{ once: true, amount: 0.25 }}
-                whileHover={{ y: -8, rotate: -1 }}
-                transition={{ duration: 0.88, ease: [0.16, 1, 0.3, 1] }}
-                className="rounded-xl sm:rounded-2xl overflow-hidden shadow-lg border border-[#1C1B19]/10 bg-[#EAE2D3] aspect-[3/4]"
-              >
-                <ProductVisual
-                  src={UPLOADED_PHOTOS.interiorNeonBrick}
-                  alt="Neopolitan Pizza brick wall neon sign and emerald booth seating"
-                  title="Booth Seating"
-                  className="w-full h-full object-cover"
+            {/* Stat 2: 11 Types of Items in Menu */}
+            <motion.article
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              whileHover={{ y: -4 }}
+              transition={{ delay: 0.08, duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+              className="rounded-2xl bg-[#120E0C] text-[#FAF6EE] border border-[#E0B45C]/45 p-6 shadow-lg flex flex-col justify-between"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#E0B45C]">
+                  Menu Categories
+                </span>
+                <UtensilsCrossed className="w-5 h-5 text-[#E0B45C]" aria-hidden="true" />
+              </div>
+              <div className="my-5">
+                <RollingMeterNumber
+                  value="11"
+                  variant="drum"
+                  className="text-3xl sm:text-4xl"
                 />
-              </motion.div>
+              </div>
+              <p className="text-xs sm:text-sm text-[#FAF6EE]/85 leading-relaxed">
+                11 distinct food &amp; drink categories crafted fresh daily
+              </p>
+            </motion.article>
 
-              <motion.div
-                initial={{ opacity: 0, y: 34, scale: 0.82 }}
-                whileInView={{ opacity: 1, y: -10, scale: 1 }}
-                viewport={{ once: true, amount: 0.25 }}
-                whileHover={{ y: -18, scale: 1.03 }}
-                transition={{ duration: 0.9, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-                className="rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl border-2 border-[#E0B45C] bg-[#EAE2D3] aspect-[3/4] z-10"
-              >
-                <ProductVisual
-                  src={UPLOADED_PHOTOS.garlicBreadDining}
-                  alt="Freshly served garlic bread inside our dining hall"
-                  title="Fresh Kitchen Plates"
-                  className="w-full h-full object-cover"
+            {/* Stat 3: Served More Than 10,000 Pizzas */}
+            <motion.article
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              whileHover={{ y: -4 }}
+              transition={{ delay: 0.16, duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+              className="rounded-2xl bg-[#120E0C] text-[#FAF6EE] border border-[#E0B45C]/45 p-6 shadow-lg flex flex-col justify-between"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#E0B45C]">
+                  Pizzas Served
+                </span>
+                <Award className="w-5 h-5 text-[#E0B45C]" aria-hidden="true" />
+              </div>
+              <div className="my-5">
+                <RollingMeterNumber
+                  value="10,000"
+                  suffix="+"
+                  variant="drum"
+                  className="text-3xl sm:text-4xl"
                 />
-              </motion.div>
+              </div>
+              <p className="text-xs sm:text-sm text-[#FAF6EE]/85 leading-relaxed">
+                More than 10,000 wood-fired pizzas served hot &amp; fresh
+              </p>
+            </motion.article>
 
-              <motion.div
-                initial={{ opacity: 0, y: 28, rotate: 14, scale: 0.85 }}
-                whileInView={{ opacity: 1, y: 0, rotate: 4, scale: 1 }}
-                viewport={{ once: true, amount: 0.25 }}
-                whileHover={{ y: -8, rotate: 1 }}
-                transition={{ duration: 0.88, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                className="rounded-xl sm:rounded-2xl overflow-hidden shadow-lg border border-[#1C1B19]/10 bg-[#EAE2D3] aspect-[3/4]"
-              >
-                <ProductVisual
-                  src={UPLOADED_PHOTOS.interiorArchedLights}
-                  alt="Neopolitan Pizza Waghodia Road interior dining room with illuminated arches"
-                  title="Dining Room"
-                  className="w-full h-full object-cover"
+            {/* Stat 4: 4 Outlets in Vadodara */}
+            <motion.article
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              whileHover={{ y: -4 }}
+              transition={{ delay: 0.24, duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+              className="rounded-2xl bg-[#120E0C] text-[#FAF6EE] border border-[#E0B45C]/45 p-6 shadow-lg flex flex-col justify-between"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#E0B45C]">
+                  Vadodara Presence
+                </span>
+                <Store className="w-5 h-5 text-[#E0B45C]" aria-hidden="true" />
+              </div>
+              <div className="my-5">
+                <RollingMeterNumber
+                  value="04"
+                  variant="drum"
+                  className="text-3xl sm:text-4xl"
                 />
-              </motion.div>
-            </div>
+              </div>
+              <p className="text-xs sm:text-sm text-[#FAF6EE]/85 leading-relaxed">
+                4 lively café outlets serving across Vadodara, Gujarat
+              </p>
+            </motion.article>
           </div>
         </div>
       </section>
 
-      {/* 3. CRIMSON OVEN EXPERIENCE BAND (Burger Hood JellyWave + Tracking Pizza Mascot in Italian Palette) */}
+      {/* 3. CRIMSON OVEN EXPERIENCE BAND */}
       <section className="relative bg-[#B82925] text-[#FAF6EE] pb-14 sm:pb-20 overflow-hidden">
         <JellyWave fill="#FAF6EE" />
 
@@ -501,7 +492,7 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 4. BESTSELLING PIZZAS & CAFÉ PLATES */}
+      {/* 4. BESTSELLING PIZZAS & CAFÉ PLATES — PETROL PUMP ROLLING METER PRICES */}
       <section className="relative bg-white pb-16 sm:pb-20 border-b border-[#1C1B19]/10">
         <JellyWave fill="#B82925" />
 
@@ -591,9 +582,12 @@ export function HomePage({
                     </p>
 
                     <div className="mt-4 pt-3.5 border-t border-[#1C1B19]/10 flex items-center justify-between gap-3">
-                      <span className="text-lg font-bold text-[#1C1B19] tabular-nums">
-                        ₹{item.price}
-                      </span>
+                      <RollingMeterNumber
+                        value={item.price}
+                        prefix="₹"
+                        variant="inline"
+                        className="text-lg text-[#1C1B19]"
+                      />
                       <motion.button
                         whileTap={{ scale: 0.94 }}
                         type="button"
@@ -729,86 +723,312 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 6. SIGNATURE KITCHEN PLATES & VISIT US */}
-      <section className="py-16 lg:py-20 bg-[#FAF6EE]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
-          <div>
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#59634A]">
-                  From the Café Kitchen
-                </p>
-                <h2 className="mt-1 font-serif text-3xl sm:text-4xl font-bold text-[#1C1B19]">
-                  Pastas, Starters, Desserts &amp; Combos
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={() => onNavigate('menu')}
-                className="text-sm font-semibold text-[#B82925] hover:underline cursor-pointer text-left"
-              >
-                Explore Full Menu →
-              </button>
+      {/* 6. SIGNATURE KITCHEN CAFÉ PLATES — PETROL PUMP ROLLING METER PRICES */}
+      <section className="py-16 lg:py-20 bg-[#FAF6EE] border-b border-[#1C1B19]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#59634A]">
+                From the Café Kitchen
+              </p>
+              <h2 className="mt-1 font-serif text-3xl sm:text-4xl font-bold text-[#1C1B19]">
+                Pastas, Starters, Desserts &amp; Combos
+              </h2>
             </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('menu')}
+              className="text-sm font-semibold text-[#B82925] hover:underline cursor-pointer text-left"
+            >
+              Explore Full Menu →
+            </button>
+          </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {signatureItems.map((item, idx) => (
-                <motion.div
-                  key={item.id}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  whileHover={{ y: -4 }}
-                  transition={{ delay: idx * 0.04, duration: 0.3 }}
-                  className="bg-white rounded-2xl p-4 border border-[#1C1B19]/10 flex gap-4 items-center hover:shadow-md transition-shadow"
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {signatureItems.map((item, idx) => (
+              <motion.div
+                key={item.id}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                whileHover={{ y: -4 }}
+                transition={{ delay: idx * 0.04, duration: 0.3 }}
+                className="bg-white rounded-2xl p-4 border border-[#1C1B19]/10 flex gap-4 items-center hover:shadow-md transition-shadow"
+              >
+                <button
+                  type="button"
+                  onClick={() => onSelectProduct(item)}
+                  className="w-24 h-24 rounded-xl overflow-hidden shrink-0 bg-[#EAE2D3] cursor-pointer"
                 >
+                  <ProductVisual
+                    src={item.image}
+                    alt={item.imageAlt}
+                    title={item.name}
+                    focusClass={item.imageFocus}
+                    className="w-full h-full object-cover"
+                  />
+                </button>
+                <div className="flex-1 min-w-0">
+                  <p className="text-[11px] font-medium text-[#1C1B19]/55 uppercase tracking-wide flex items-center justify-between gap-2">
+                    <span className="truncate">{item.category}</span>
+                    <span className={item.dietary === 'veg' ? 'text-[#59634A]' : 'text-[#B82925]'}>
+                      {item.dietary === 'veg' ? 'Veg' : 'Non-Veg'}
+                    </span>
+                  </p>
                   <button
                     type="button"
                     onClick={() => onSelectProduct(item)}
-                    className="w-24 h-24 rounded-xl overflow-hidden shrink-0 bg-[#EAE2D3] cursor-pointer"
+                    className="mt-0.5 text-left font-serif text-lg font-bold text-[#1C1B19] hover:text-[#B82925] truncate block w-full cursor-pointer"
                   >
-                    <ProductVisual
-                      src={item.image}
-                      alt={item.imageAlt}
-                      title={item.name}
-                      focusClass={item.imageFocus}
-                      className="w-full h-full object-cover"
-                    />
+                    {item.name}
                   </button>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-[11px] font-medium text-[#1C1B19]/55 uppercase tracking-wide flex items-center justify-between gap-2">
-                      <span className="truncate">{item.category}</span>
-                      <span className={item.dietary === 'veg' ? 'text-[#59634A]' : 'text-[#B82925]'}>
-                        {item.dietary === 'veg' ? 'Veg' : 'Non-Veg'}
-                      </span>
-                    </p>
-                    <button
+                  <div className="mt-2.5 flex items-center justify-between gap-2">
+                    <RollingMeterNumber
+                      value={item.price}
+                      prefix="₹"
+                      variant="inline"
+                      className="text-base text-[#1C1B19]"
+                    />
+                    <motion.button
+                      whileTap={{ scale: 0.94 }}
                       type="button"
-                      onClick={() => onSelectProduct(item)}
-                      className="mt-0.5 text-left font-serif text-lg font-bold text-[#1C1B19] hover:text-[#B82925] truncate block w-full cursor-pointer"
+                      onClick={() => onQuickAdd(item)}
+                      className="px-3.5 py-1.5 rounded-full bg-[#FAF6EE] border border-[#1C1B19]/15 text-[#1C1B19] text-xs font-semibold hover:bg-[#B82925] hover:text-white hover:border-[#B82925] transition-colors cursor-pointer"
                     >
-                      {item.name}
-                    </button>
-                    <div className="mt-2.5 flex items-center justify-between gap-2">
-                      <span className="text-sm font-bold text-[#1C1B19] tabular-nums">
-                        ₹{item.price}
-                      </span>
-                      <motion.button
-                        whileTap={{ scale: 0.94 }}
-                        type="button"
-                        onClick={() => onQuickAdd(item)}
-                        className="px-3.5 py-1.5 rounded-full bg-[#FAF6EE] border border-[#1C1B19]/15 text-[#1C1B19] text-xs font-semibold hover:bg-[#B82925] hover:text-white hover:border-[#B82925] transition-colors cursor-pointer"
-                      >
-                        + Add
-                      </motion.button>
-                    </div>
+                      + Add
+                    </motion.button>
                   </div>
-                </motion.div>
-              ))}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. GALLERY SHOWCASE PREVIEW (Right before Our Story) */}
+      <section className="py-14 sm:py-16 bg-white border-b border-[#1C1B19]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#B82925]">
+                Gallery · Inside Our Café
+              </p>
+              <h2 className="mt-1 font-serif text-3xl sm:text-4xl font-bold text-[#1C1B19]">
+                Spaces &amp; Botanical Ambience
+              </h2>
             </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('gallery')}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#B82925] hover:text-[#991F1B] cursor-pointer"
+            >
+              <span>Open Full Gallery</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
           </div>
 
-          {/* Visit Us Strip */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+            {HOME_GALLERY_PREVIEW.map((photo, idx) => (
+              <motion.button
+                key={photo.title}
+                type="button"
+                onClick={() => onNavigate('gallery')}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                whileHover={{ y: -4 }}
+                transition={{ delay: idx * 0.08, duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+                className="group relative rounded-2xl overflow-hidden aspect-[4/3] bg-[#EAE2D3] border border-[#1C1B19]/10 shadow-sm hover:shadow-xl text-left cursor-pointer"
+              >
+                <ProductVisual
+                  src={photo.src}
+                  alt={photo.alt}
+                  title={photo.title}
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+                <span className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-[#120E0C]/85 via-[#120E0C]/40 to-transparent text-xs font-semibold text-white block">
+                  {photo.title}
+                </span>
+              </motion.button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 8. OUR STORY — POSITIONED BETWEEN GALLERY AND CONTACT */}
+      <section className="py-12 sm:py-20 bg-[#FAF6EE] relative border-b border-[#1C1B19]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <motion.div
+            initial={{ opacity: 0, x: -24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.88, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5"
+          >
+            <div className="inline-flex items-center gap-2.5">
+              <motion.svg
+                viewBox="0 0 40 40"
+                fill="none"
+                aria-hidden="true"
+                className="w-7 h-7 shrink-0"
+                animate={{ rotate: 360 }}
+                transition={{ repeat: Infinity, duration: 18, ease: 'linear' }}
+              >
+                <circle cx="20" cy="20" r="18" fill="#E0B45C" stroke="#C48131" strokeWidth="2.5" />
+                <circle cx="20" cy="20" r="14" fill="#B82925" />
+                <circle cx="15" cy="15" r="2.5" fill="#FFF8E8" />
+                <circle cx="25" cy="16" r="2.3" fill="#FFF8E8" />
+                <circle cx="20" cy="24" r="2.6" fill="#FFF8E8" />
+                <line x1="20" y1="2" x2="20" y2="38" stroke="#120E0C" strokeOpacity="0.35" strokeWidth="1.2" />
+                <line x1="2" y1="20" x2="38" y2="20" stroke="#120E0C" strokeOpacity="0.35" strokeWidth="1.2" />
+              </motion.svg>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#B82925]">
+                Our Story · Neopolitan Pizza
+              </p>
+            </div>
+            <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-bold text-[#1C1B19] leading-tight">
+              A Warm Casual Dining Café Opposite Sumandeep Vidhyapeeth
+            </h2>
+            <p className="mt-4 text-sm sm:text-base text-[#1C1B19]/75 leading-relaxed">
+              Built for college students, young professionals, couples, and families, our dining
+              room pairs emerald cushioned booths and woven bamboo pendant lights with a kitchen
+              menu spanning artisan pizzas, creamy pastas, crisp salads, loaded fries, Indian
+              starters, and chilled mocktails.
+            </p>
+
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-[#1C1B19]/10">
+              {[
+                {
+                  title: 'Veg, Non-Veg & Jain Care',
+                  desc: 'Dedicated preparation choices across vegetarian classics and hearty chicken specials.',
+                },
+                {
+                  title: 'Instant Table Reservations',
+                  desc: 'Book cushioned booths or group tables online with zero waiting time.',
+                },
+              ].map((item) => (
+                <div key={item.title} className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-[#59634A] shrink-0 mt-1" aria-hidden="true" />
+                  <div>
+                    <h3 className="text-sm font-semibold text-[#1C1B19]">{item.title}</h3>
+                    <p className="mt-0.5 text-xs text-[#1C1B19]/70 leading-relaxed">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-7 grid grid-cols-2 sm:flex flex-wrap items-center gap-3">
+              <motion.button
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                type="button"
+                onClick={() => onNavigate('about')}
+                className="px-4 sm:px-5 py-3 sm:py-2.5 rounded-full bg-[#120E0C] text-white text-xs sm:text-sm font-semibold hover:bg-[#2c2521] transition-colors cursor-pointer whitespace-nowrap"
+              >
+                Read Our Story
+              </motion.button>
+              <motion.button
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                type="button"
+                onClick={() => onNavigate('gallery')}
+                className="px-4 sm:px-5 py-3 sm:py-2.5 rounded-full border border-[#1C1B19]/25 bg-white text-[#1C1B19] text-xs sm:text-sm font-semibold hover:border-[#B82925] hover:text-[#B82925] transition-colors cursor-pointer whitespace-nowrap"
+              >
+                View Café Gallery
+              </motion.button>
+            </div>
+          </motion.div>
+
+          {/* Animated Pizza-Wheel & Fanned 3-Card Story Collage */}
+          <div className="lg:col-span-7 relative pt-6 pb-4 px-1 sm:px-0">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 flex items-center justify-center"
+            >
+              <svg
+                viewBox="0 0 320 320"
+                fill="none"
+                className="w-64 h-64 sm:w-96 sm:h-96 animate-spin-slow opacity-20"
+              >
+                <circle
+                  cx="160"
+                  cy="160"
+                  r="142"
+                  stroke="#B82925"
+                  strokeWidth="3"
+                  strokeDasharray="10 8"
+                />
+                <circle cx="160" cy="160" r="112" stroke="#E0B45C" strokeWidth="2" />
+                <line x1="160" y1="18" x2="160" y2="302" stroke="#E0B45C" strokeWidth="1.5" />
+                <line x1="18" y1="160" x2="302" y2="160" stroke="#E0B45C" strokeWidth="1.5" />
+                <line x1="60" y1="60" x2="260" y2="260" stroke="#E0B45C" strokeWidth="1.5" />
+                <line x1="260" y1="60" x2="60" y2="260" stroke="#E0B45C" strokeWidth="1.5" />
+              </svg>
+            </div>
+
+            <GentleSticker rotate={-14} className="hidden sm:block absolute -top-4 left-2 w-16 z-30">
+              <BasilAccentSVG />
+            </GentleSticker>
+            <GentleSticker rotate={15} className="hidden sm:block absolute -bottom-3 right-2 w-18 z-30">
+              <ArtisanSliceSVG />
+            </GentleSticker>
+
+            <div className="relative z-10 grid grid-cols-3 gap-2.5 sm:gap-5 items-center">
+              <motion.div
+                initial={{ opacity: 0, y: 28, rotate: -14, scale: 0.85 }}
+                whileInView={{ opacity: 1, y: 0, rotate: -4, scale: 1 }}
+                viewport={{ once: true, amount: 0.25 }}
+                whileHover={{ y: -8, rotate: -1 }}
+                transition={{ duration: 0.88, ease: [0.16, 1, 0.3, 1] }}
+                className="rounded-xl sm:rounded-2xl overflow-hidden shadow-lg border border-[#1C1B19]/10 bg-[#EAE2D3] aspect-[3/4]"
+              >
+                <ProductVisual
+                  src={UPLOADED_PHOTOS.interiorNeonBrick}
+                  alt="Neopolitan Pizza brick wall neon sign and emerald booth seating"
+                  title="Booth Seating"
+                  className="w-full h-full object-cover"
+                />
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 34, scale: 0.82 }}
+                whileInView={{ opacity: 1, y: -10, scale: 1 }}
+                viewport={{ once: true, amount: 0.25 }}
+                whileHover={{ y: -18, scale: 1.03 }}
+                transition={{ duration: 0.9, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+                className="rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl border-2 border-[#E0B45C] bg-[#EAE2D3] aspect-[3/4] z-10"
+              >
+                <ProductVisual
+                  src={UPLOADED_PHOTOS.garlicBreadDining}
+                  alt="Freshly served garlic bread inside our dining hall"
+                  title="Fresh Kitchen Plates"
+                  className="w-full h-full object-cover"
+                />
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 28, rotate: 14, scale: 0.85 }}
+                whileInView={{ opacity: 1, y: 0, rotate: 4, scale: 1 }}
+                viewport={{ once: true, amount: 0.25 }}
+                whileHover={{ y: -8, rotate: 1 }}
+                transition={{ duration: 0.88, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                className="rounded-xl sm:rounded-2xl overflow-hidden shadow-lg border border-[#1C1B19]/10 bg-[#EAE2D3] aspect-[3/4]"
+              >
+                <ProductVisual
+                  src={UPLOADED_PHOTOS.interiorArchedLights}
+                  alt="Neopolitan Pizza Waghodia Road interior dining room with illuminated arches"
+                  title="Dining Room"
+                  className="w-full h-full object-cover"
+                />
+              </motion.div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. CONTACT & VISIT US */}
+      <section className="py-14 sm:py-16 bg-[#FAF6EE]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}

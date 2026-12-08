@@ -15,10 +15,10 @@ interface NavbarProps {
 
 const NAV_ITEMS: { id: PageRoute; label: string }[] = [
   { id: 'home', label: 'Home' },
-  { id: 'about', label: 'Our Story' },
   { id: 'menu', label: 'Menu' },
   { id: 'offers', label: 'Offers' },
   { id: 'gallery', label: 'Gallery' },
+  { id: 'about', label: 'Our Story' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -191,8 +191,8 @@ export function Navbar({ currentPage, onNavigate, cartCount, onOpenCart }: Navba
                   ['home', 'Home'],
                   ['menu', 'Full Menu'],
                   ['offers', 'Offers & Combos'],
-                  ['about', 'Our Café Story'],
                   ['gallery', 'Interior Gallery'],
+                  ['about', 'Our Story'],
                   ['contact', 'Reserve a Table'],
                   ['admin', 'Store & Menu Manager'],
                 ] as [PageRoute, string][]
